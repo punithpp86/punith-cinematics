@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punith Chowdary | Editor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Poppins;
+  background:#0b0d12;
+  color:#fff;
+  cursor:none;
+}
+
+/* LOADER */
+.loader{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:#0b0d12;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+/* CURSOR */
+.cursor,.cursor2{
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+}
+.cursor{width:10px;height:10px;background:#fff;}
+.cursor2{width:35px;height:35px;border:1px solid #fff;}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 10%;
+}
+
+.hero-text{width:50%;}
+
+.hero h1{
+  font-size:55px;
+  background:linear-gradient(90deg,#fff,#666);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero-img{
+  width:40%;
+  display:flex;
+  justify-content:center;
+}
+
+.hero-img img{
+  width:260px;
+  border-radius:50%;
+  border:3px solid #fff;
+  box-shadow:0 0 30px rgba(255,255,255,0.2);
+}
+
+/* TIMELINE */
+.timeline{
+  position:relative;
+  padding:80px 10%;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  width:2px;
+  height:100%;
+  background:#222;
+}
+
+/* ROW */
+.row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  margin:100px 0;
+  opacity:0;
+  transform:translateY(80px);
+  transition:1s ease;
+}
+.row.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* CARD */
+.card{
+  width:50%;
+  background:#151822;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.4s;
+  cursor:pointer;
+}
+.card:hover{
+  transform:scale(1.07);
+  background:#1f2430;
+  box-shadow:0 0 30px rgba(255,255,255,0.15);
+}
+
+video{
+  width:100%;
+}
+
+/* INFO */
+.info{
+  width:50%;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  padding:80px 10%;
+}
+.box{
+  padding:25px;
+  background:#151822;
+  border-radius:12px;
+  transition:.3s;
+}
+.box:hover{
+  background:#252b3a;
+  transform:scale(1.05);
+}
+
+/* PRICING */
+.price{
+  text-align:center;
+  padding:80px 10%;
+}
+
+/* END */
+.end{
+  text-align:center;
+  padding:120px 10%;
+  background:linear-gradient(180deg,#0b0d12,#000);
+}
+.section-title{
+  text-align:center;
+  font-size:30px;
+  margin-top:60px;
+}
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:14px 30px;
+  background:#fff;
+  color:#000;
+  border-radius:30px;
+  text-decoration:none;
+}
+.fix-video{
+  height:400px;
+  width:auto;
+  object-fit:left;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:.5;
+  background:#000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">LOADING...</div>
+<div class="cursor" id="c1"></div>
+<div class="cursor2" id="c2"></div>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-text">
+    <h1>Punith Chowdary</h1>
+    <p>19 | Video Editor | 1 Year Experience</p>
+    <p>YT • Travel • Gaming • Comedy • Reels • Trailer</p>
+    <p>punithpp2316@gmail.com</p>
+  </div>
+
+  <div class="hero-img">
+    <img src="me.jpg" alt="Punith">
+  </div>
+
+</section>
+
+<!-- VIDEOS -->
+<section class="timeline">
+
+<div class="row">
+  <div class="card" onclick="openVideo('https://drive.google.com/file/d/1YNN6UJQct-mZ_kL51jOv4MI5L_VQin_n/view?usp=drive_link')">
+    <video src="videos/trailer/pt1.mp4" muted loop autoplay></video>
+  </div>
+  <div class="info">
+    <h2>Trailer Cut</h2>
+    <p>Cinematic storytelling with sound design and color grading.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="info">
+    <h2>Motion Graphics</h2>
+    <p>Fast-paced reel editing with effects and transitions.</p>
+  </div>
+  <div class="card" onclick="openVideo('https://drive.google.com/file/d/1k4ubREBnMOiZjJLjcoZ2vvLsPvohGNYo/view?usp=drive_link')">
+    <video src="videos/motion/pm1.mov" muted loop autoplay></video>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card" onclick="openVideo('https://drive.google.com/file/d/15F-6HQfeMwnFadvoTmF6JuO-H7qH-P_0/view?usp=drive_link')">
+    <video src="videos/travel/ptr1.mov" muted loop autoplay></video>
+  </div>
+  <div class="info">
+    <h2>Travel Vlog</h2>
+    <p>Smooth cinematic visuals with color grading.</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="info">
+    <h2>Comedy</h2>
+    <p>Timing-based editing with fun transitions.</p>
+  </div>
+  <div class="card" onclick="openVideo('YOUR_LINK')">
+    <video src="preview4.mp4" muted loop autoplay></video>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card" onclick="openVideo('https://drive.google.com/file/d/1VlUenw8JFD1p3iiZOsD_tX3GfgihmAkB/view?usp=drive_link')">
+    <video src="videos/reel/pr1.mov" class="fix-video" muted loop autoplay></video>
+  </div>
+
+  <div class="info">
+    <h2>Instagram Reel</h2>
+    <p>Short-form viral content editing.</p>
+  </div>
+</div>
+
+</section>
+
+<h2 class="section-title">Skills & Software</h2>
+<!-- SKILLS -->
+<section class="grid">
+<div class="box">Color Grading</div>
+<div class="box">Sound Design</div>
+<div class="box">Motion Graphics</div>
+<div class="box">Transitions</div>
+<div class="box">DaVinci Resolve</div>
+<div class="box">After Effects</div>
+<div class="box">CapCut</div>
+</section>
+
+<!-- PRICING -->
+<section class="price">
+<h2>Pricing</h2>
+<p>Reels: ₹500 - ₹1500</p>
+<p>YouTube: ₹1500 - ₹4000</p>
+<p>Trailer: ₹3000+</p>
+</section>
+<p style="opacity:0.7; margin-top:10px; text-align:center;">
+  Pricing may vary depending on the project requirements, complexity, and duration.
+
+<!-- END -->
+<section class="end">
+<h1>Let's Work Together</h1>
+<p>Punith Chowdary</p>
+<p>punithpp2316@gmail.com</p>
+
+<h3>UPI Payment</h3>
+<img src="images/QR.jpeg" style="width:150px;border-radius:10px">
+
+<br>
+<a href="mailto:punithpp2316@gmail.com" class="btn">Hire Me</a>
+</section>
+
+<section style="text-align:center;padding:80px;background:#000;">
+<h2>THANK YOU FOR WATCHING</h2>
+</section>
+
+<footer>© 2026 Punith Chowdary</footer>
+
+<script>
+window.onload=()=>loader.style.display="none";
+
+document.addEventListener("mousemove",e=>{
+c1.style.left=e.clientX+"px";
+c1.style.top=e.clientY+"px";
+c2.style.left=e.clientX+"px";
+c2.style.top=e.clientY+"px";
+});
+
+const rows=document.querySelectorAll(".row");
+window.addEventListener("scroll",()=>{
+rows.forEach(r=>{
+if(r.getBoundingClientRect().top < window.innerHeight-100){
+r.classList.add("show");
+}
+});
+});
+
+function openVideo(link){
+window.open(link,"_blank");
+}
+</script>
+
+</body>
+</html>
